@@ -6,7 +6,6 @@ import '../utils/app_colors.dart';
 import '../utils/app_routes.dart';
 import '../utils/app_styles.dart';
 
-
 class IntroScreen extends StatefulWidget {
   const IntroScreen({super.key});
 

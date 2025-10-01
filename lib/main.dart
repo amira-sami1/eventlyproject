@@ -1,5 +1,8 @@
+import 'package:eventlyproject/auth/login/login_screen.dart';
+import 'package:eventlyproject/auth/register/register_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import 'introduction/intro_screen.dart';
 import 'introduction/welcome_screen.dart';
 import 'l10n/app_localizations.dart';
@@ -27,10 +30,12 @@ class MyApp extends StatelessWidget {
     var themeProvider = Provider.of<AppThemeProvider>(context);
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      initialRoute: AppRoutes.welcomeRouteName ,
+      initialRoute: AppRoutes.loginRouteName,
       routes: {
         AppRoutes.welcomeRouteName : (context) => WelcomeScreen(),
         AppRoutes.introRouteName : (context) => IntroScreen(),
+        AppRoutes.loginRouteName: (context) => LoginScreen(),
+        AppRoutes.registerRouteName: (context) => RegisterScreen(),
         AppRoutes.homeRouteName : (context) => HomeScreen(),
       },
       locale: Locale(languageProvider.appLanguage),

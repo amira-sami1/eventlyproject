@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -73,4 +74,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eating => 'Eating';
+
+  @override
+  String get search_event => 'Search for Event';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get name => 'Name';
+
+  @override
+  String get forget_password => 'Forget Password?';
+
+  @override
+  String get login => 'Login';
+
+  @override
+  String get dont_have_account => 'Don’t Have Account ?';
+
+  @override
+  String get create_account => 'Create Account';
+
+  @override
+  String get login_with_google => 'Login With Google';
+
+  @override
+  String get or => 'Or';
+
+  @override
+  String get register => 'Register';
+
+  @override
+  String get re_password => 'Re Password';
+
+  @override
+  String get already_have_account => 'Already Have Account ?';
 }

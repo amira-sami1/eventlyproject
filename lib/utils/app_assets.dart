@@ -15,11 +15,5 @@ class AppAssets{
   static const String iconProfileSelected = 'assets/images/icon_profile_selected.png';
   static const String iconTheme = 'assets/images/icon_theme.png';
   static const String birthdayImage = 'assets/images/birthday.png';
-
-
-
-
-
-
-
+  static const String logo = 'assets/images/Logo.png';
 }

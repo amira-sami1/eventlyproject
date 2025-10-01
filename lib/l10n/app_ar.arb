@@ -20,6 +20,19 @@
 "book_club" : "نادي الكتاب",
 "exhibition" : "معرض",
 "holiday" : "أجازة",
-"eating" : "تناول الطعام"
+"eating" : "تناول الطعام",
+"search_event" : "البحث عن الحدث",
+"email" : "البريد الإلكتروني",
+"password" : "كلمة المرور",
+"name" : "الأسم",
+"forget_password" : "هل نسيت كلمة المرور؟",
+"login" : "تسجيل الدخول",
+"dont_have_account" : "ليس لديك حساب؟",
+"create_account" : "إنشاء حساب",
+"login_with_google" : "تسجيل الدخول مع جوجل",
+"or" : "أو",
+"register" : "تسجيل",
+"re_password" : "إعادة كلمة المرور",
+"already_have_account" : "لديك حساب بالفعل؟"
 
 }
