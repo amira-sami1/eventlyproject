@@ -18,11 +18,12 @@ class CustomTextFormField extends StatelessWidget {
   bool? obscureText;
   String? obscuringCharacter;
   TextEditingController controller;
-
+  int? maxLines;
   CustomTextFormField({
     super.key,
     this.borderSideColor = AppColors.greyColor,
     this.hintText,
+    this.maxLines = 1,
     this.labelText,
     this.hintStyle,
     this.labelStyle,
@@ -37,12 +38,17 @@ class CustomTextFormField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return TextFormField(
       validator: validator,
+      maxLines: maxLines,
       keyboardType: keyboardType,
       obscureText: obscureText!,
       controller: controller,
       obscuringCharacter: obscuringCharacter ?? '.',
+      style: TextStyle(
+        color: isDark ? AppColors.whiteColor : AppColors.blackColor,
+      ),
       decoration: InputDecoration(
         enabledBorder: buildDecorationBorder(borderSideColor: borderSideColor),
         focusedBorder: buildDecorationBorder(borderSideColor: borderSideColor),
@@ -51,7 +57,10 @@ class CustomTextFormField extends StatelessWidget {
           borderSideColor: AppColors.redColor,
         ),
         hintText: hintText,
-        hintStyle: hintStyle ?? AppStyles.medium16grey,
+        hintStyle:
+            hintStyle ??
+            (isDark ? AppStyles.medium16white : AppStyles.medium16grey),
+
         labelText: labelText,
         labelStyle: labelStyle ?? AppStyles.medium16grey,
         prefixIcon: prefixIcon,

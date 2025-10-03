@@ -1,4 +1,6 @@
+import 'package:eventlyproject/utils/app_routes.dart';
 import 'package:flutter/material.dart';
+
 import '../../../../l10n/app_localizations.dart';
 import '../../../../utils/app_assets.dart';
 import '../../../../utils/app_colors.dart';
@@ -101,6 +103,17 @@ class _HomeTabState extends State<HomeTab> {
                         });
                       },
                       tabs: eventsNameList.map((eventName) => EventTabItem(
+                          selectedBgColor: Theme
+                              .of(context)
+                              .focusColor,
+                          borderColor: Theme
+                              .of(context)
+                              .focusColor,
+                          selectedTextStyle: Theme
+                              .of(context)
+                              .textTheme
+                              .headlineMedium!,
+                          unSelectedTextStyle: AppStyles.medium16white,
                           eventName: eventName,
                           isSelected: selectedIndex == eventsNameList.indexOf(eventName)
                       ),).toList()
@@ -118,7 +131,13 @@ class _HomeTabState extends State<HomeTab> {
                   padding: EdgeInsets.symmetric(
                       horizontal: width * 0.04
                   ),
-                  child: EventItem(),
+                  child: EventItem(
+                    onTap: () {
+                      Navigator.pushNamed(
+                          context, AppRoutes.eventDetailsRouteName);
+                    },
+                  )
+                  ,
                 );
               },
               separatorBuilder: (context, index) {

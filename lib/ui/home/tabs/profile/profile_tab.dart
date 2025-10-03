@@ -125,13 +125,20 @@ class _ProfileTabState extends State<ProfileTab> {
             Spacer(),
             CustomElevatedButton(
               onPressed: () {},
-              text: AppLocalizations.of(context)!.logout,
-              textStyle: AppStyles.regular20white,
               backgroundColor: AppColors.redColor,
               hasIcon: true,
-              iconName: Padding(
-                padding: EdgeInsetsDirectional.only(start: width * 0.04),
-                child: Icon(Icons.logout, color: AppColors.whiteColor,),
+              childIconWidget: Row(
+                children: [
+                  Padding(
+                    padding: EdgeInsetsDirectional.only(
+                        start: width * 0.04
+                    ),
+                    child: Icon(Icons.logout, color: AppColors.whiteColor,),
+                  ),
+                  SizedBox(width: width * 0.02),
+                  Text(AppLocalizations.of(context)!.logout,
+                      style: AppStyles.regular20white),
+                ],
               ),
             ),
             SizedBox(height: height * 0.02,)

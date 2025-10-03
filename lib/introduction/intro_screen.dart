@@ -1,3 +1,4 @@
+import 'package:eventlyproject/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:introduction_screen/introduction_screen.dart';
 
@@ -39,24 +40,27 @@ class _IntroScreenState extends State<IntroScreen> {
                 ),
                 SizedBox(height: height * 0.03),
                 Text(
-                  "Find Events That Inspire You",
+                  AppLocalizations.of(context)!.find_events_that_inspire_you,
                   style: AppStyles.bold20primary,
                 ),
                 SizedBox(height: height * 0.03),
                 Text(
-                  'Dive into a world of events crafted to fit your unique interests. Whether '
-                      'youre into live music,'
-                      'art workshops, professional networking, or simply'
-                      ' discovering new experiences, we have something for everyone.'
-                      ' Our curated recommendations will help you explore, connect,'
-                      'and make the most of every opportunity around you.',
-                  style: AppStyles.medium16black,
+                  AppLocalizations.of(context)!.dive_into_a_world_of_events,
+                  style: Theme
+                      .of(context)
+                      .textTheme
+                      .headlineSmall,
                   textAlign: TextAlign.start,
                 ),
               ],
             ),
           ),
-          decoration: const PageDecoration(pageColor: AppColors.whiteLight),
+          decoration: PageDecoration(
+            pageColor: Theme
+                .of(context)
+                .scaffoldBackgroundColor,
+          ),
+
         ),
         PageViewModel(
           title: '',
@@ -76,23 +80,28 @@ class _IntroScreenState extends State<IntroScreen> {
                 ),
                 SizedBox(height: height * 0.03),
                 Text(
-                  "Effortless Event Planning",
+                  AppLocalizations.of(context)!.effortless_event_planning,
                   style: AppStyles.bold20primary,
                 ),
                 SizedBox(height: height * 0.03),
                 Text(
-                  'Take the hassle out of organizing events with our all-'
-                      'in-one planning tools. From setting up invites and managing'
-                      ' RSVPs to scheduling reminders and coordinating details,'
-                      ' we’ve got you covered. Plan with ease and focus on what matters –'
-                      ' creating an unforgettable experience for you and your guests.',
-                  style: AppStyles.medium16black,
+                  AppLocalizations.of(context)!
+                      .take_the_hassle_out_of_organizing_events,
+                  style: Theme
+                      .of(context)
+                      .textTheme
+                      .headlineSmall,
                   textAlign: TextAlign.start,
                 ),
               ],
             ),
           ),
-          decoration: const PageDecoration(pageColor: AppColors.whiteLight),
+          decoration: PageDecoration(
+            pageColor: Theme
+                .of(context)
+                .scaffoldBackgroundColor,
+          ),
+
         ),
         PageViewModel(
           title: '',
@@ -112,22 +121,28 @@ class _IntroScreenState extends State<IntroScreen> {
                 ),
                 SizedBox(height: height * 0.03),
                 Text(
-                  "Connect with Friends & Share Moments",
+                  AppLocalizations.of(context)!
+                      .connect_with_friends_share_moments,
                   style: AppStyles.bold20primary,
                 ),
                 SizedBox(height: height * 0.03),
                 Text(
-                  ' Make every event memorable by sharing the experience with others.'
-                      'Our platform lets you invite friends, keep everyone in the loop,'
-                      ' and celebrate moments together. Capture and share the excitement with your network,'
-                      ' so you can relive the highlights and cherish the memories.',
-                  style: AppStyles.medium16black,
+                  AppLocalizations.of(context)!.make_every_event_memorable,
+                  style: Theme
+                      .of(context)
+                      .textTheme
+                      .headlineSmall,
                   textAlign: TextAlign.start,
                 ),
               ],
             ),
           ),
-          decoration: const PageDecoration(pageColor: AppColors.whiteLight),
+          decoration: PageDecoration(
+            pageColor: Theme
+                .of(context)
+                .scaffoldBackgroundColor,
+          ),
+
         ),
       ],
 
@@ -142,7 +157,7 @@ class _IntroScreenState extends State<IntroScreen> {
         child: Icon(Icons.arrow_forward, color: AppColors.primaryLight),
       ),
       onDone: () {
-        Navigator.of(context).pushReplacementNamed(AppRoutes.homeRouteName);
+        Navigator.of(context).pushReplacementNamed(AppRoutes.loginRouteName);
       },
 
       showBackButton: true,
@@ -168,12 +183,15 @@ class _IntroScreenState extends State<IntroScreen> {
       ),
 
       dotsDecorator: DotsDecorator(
-        color: AppColors.blackColor,
+        color: Theme
+            .of(context)
+            .cardColor,
         activeColor: AppColors.primaryLight,
       ),
       dotsContainerDecorator: BoxDecoration(
-        color: AppColors.whiteLight,
-        // borderRadius: BorderRadius.circular(15),
+        color: Theme
+            .of(context)
+            .scaffoldBackgroundColor,
       ),
     );
   }

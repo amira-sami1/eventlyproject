@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../../../../../l10n/app_localizations.dart';
 import '../../../../../providers/app_theme_provider.dart';
 import '../../../../../utils/app_colors.dart';
@@ -60,7 +61,10 @@ class _ThemeBottomSheetState extends State<ThemeBottomSheet> {
   }
 
   Widget getUnSlectedItemWidget({required String language}){
+    var themeProvider = Provider.of<AppThemeProvider>(context, listen: false);
     return Text(language,
-      style: AppStyles.bold16black,);
+      style: themeProvider.isDarkMode()
+          ? AppStyles.bold16white
+          : AppStyles.bold16black,);
   }
 }

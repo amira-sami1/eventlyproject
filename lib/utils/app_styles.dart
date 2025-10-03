@@ -39,6 +39,16 @@ class AppStyles{
     fontWeight: FontWeight.bold,
     color: AppColors.whiteColor,
   );
+  static TextStyle bold16white = GoogleFonts.inter(
+    fontSize: 16,
+    fontWeight: FontWeight.bold,
+    color: AppColors.whiteColor,
+  );
+  static TextStyle bold16primarydark = GoogleFonts.inter(
+    fontSize: 16,
+    fontWeight: FontWeight.bold,
+    color: AppColors.primaryDark,
+  );
   static TextStyle medium16black = GoogleFonts.inter(
     fontSize: 16,
     fontWeight: FontWeight.w500,
@@ -66,6 +76,11 @@ class AppStyles{
   );
   static TextStyle medium20primary = GoogleFonts.inter(
     fontSize: 20,
+    fontWeight: FontWeight.w500,
+    color: AppColors.primaryLight,
+  );
+  static TextStyle medium24primary = GoogleFonts.inter(
+    fontSize: 24,
     fontWeight: FontWeight.w500,
     color: AppColors.primaryLight,
   );

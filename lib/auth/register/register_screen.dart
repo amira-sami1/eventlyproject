@@ -5,7 +5,10 @@ import 'package:eventlyproject/utils/app_assets.dart';
 import 'package:eventlyproject/utils/app_colors.dart';
 import 'package:eventlyproject/utils/app_styles.dart';
 import 'package:flutter/material.dart';
+import 'package:icons_plus/icons_plus.dart';
+import 'package:provider/provider.dart';
 
+import '../../providers/app_language_provider.dart';
 import '../../utils/app_routes.dart';
 
 class RegisterScreen extends StatefulWidget {
@@ -38,11 +41,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
     var width = MediaQuery.of(context).size.width;
     return Scaffold(
       appBar: AppBar(
+        iconTheme: IconThemeData(
+            color: AppColors.blackColor
+        ),
         backgroundColor: AppColors.transparentColor,
         centerTitle: true,
         title: Text(
           AppLocalizations.of(context)!.register,
-          style: AppStyles.bold16black,
+          style: Theme
+              .of(context)
+              .textTheme
+              .bodyLarge,
         ),
       ),
       body: Padding(
@@ -144,7 +153,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       children: [
                         Text(
                           AppLocalizations.of(context)!.already_have_account,
-                          style: AppStyles.bold16black,
+                          style: Theme
+                              .of(context)
+                              .textTheme
+                              .bodyLarge,
                         ),
                         TextButton(
                           onPressed: () {
@@ -156,6 +168,83 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               decoration: TextDecoration.underline,
                               decorationColor: AppColors.primaryLight,
                             ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: height * 0.02),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(vertical: 2),
+                          decoration: BoxDecoration(
+                            shape: BoxShape.rectangle,
+                            borderRadius: BorderRadius.circular(30),
+                            border: Border.all(
+                              color: AppColors.primaryLight,
+                              width: 2,
+                            ),
+                          ),
+                          child: Row(
+                            children: [
+                              GestureDetector(
+                                onTap: () {
+                                  Provider.of<AppLanguageProvider>(
+                                      context, listen: false)
+                                      .changeLanguage("en");
+                                },
+                                child: Container(
+                                  padding: const EdgeInsets.all(3),
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    border: Border.all(
+                                      color: Provider
+                                          .of<AppLanguageProvider>(context)
+                                          .appLanguage == "en"
+                                          ? AppColors.primaryLight
+                                          : AppColors.transparentColor,
+                                      width: 2,
+                                    ),
+                                  ),
+                                  child: ClipOval(
+                                    child: Flag(
+                                      Flags.united_states_of_america,
+                                      size: 25,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 12),
+
+                              GestureDetector(
+                                onTap: () {
+                                  Provider.of<AppLanguageProvider>(
+                                      context, listen: false)
+                                      .changeLanguage("ar");
+                                },
+                                child: Container(
+                                  padding: const EdgeInsets.all(3),
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    border: Border.all(
+                                      color: Provider
+                                          .of<AppLanguageProvider>(context)
+                                          .appLanguage == "ar"
+                                          ? AppColors.primaryLight
+                                          : AppColors.transparentColor,
+                                      width: 2,
+                                    ),
+                                  ),
+                                  child: ClipOval(
+                                    child: Flag(
+                                      Flags.egypt,
+                                      size: 25,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ],

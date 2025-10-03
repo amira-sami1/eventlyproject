@@ -2,7 +2,9 @@ import 'package:eventlyproject/ui/home/tabs/favorite/favorite_tab.dart';
 import 'package:eventlyproject/ui/home/tabs/home/home_tab.dart';
 import 'package:eventlyproject/ui/home/tabs/map/map_tab.dart';
 import 'package:eventlyproject/ui/home/tabs/profile/profile_tab.dart';
+import 'package:eventlyproject/utils/app_routes.dart';
 import 'package:flutter/material.dart';
+
 import '../../l10n/app_localizations.dart';
 import '../../utils/app_assets.dart';
 import '../../utils/app_colors.dart';
@@ -59,7 +61,10 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ]
       ),
-      floatingActionButton: FloatingActionButton(onPressed: (){},
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          Navigator.of(context).pushNamed(AppRoutes.addEventRouteName);
+        },
         child: Icon(Icons.add,color: AppColors.whiteColor,size: 30,),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,

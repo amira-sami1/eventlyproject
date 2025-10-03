@@ -1,11 +1,22 @@
 import 'package:flutter/material.dart';
+
 import '../../../../../utils/app_colors.dart';
-import '../../../../../utils/app_styles.dart';
 
 class EventTabItem extends StatelessWidget {
   final String eventName;
   final bool isSelected;
-  const EventTabItem({super.key,required this.eventName,required this.isSelected});
+  final Color selectedBgColor;
+  final TextStyle selectedTextStyle;
+  final TextStyle unSelectedTextStyle;
+  final Color borderColor;
+
+  const EventTabItem(
+      {super.key, required this.eventName, required this.isSelected,
+        required this.selectedBgColor,
+        required this.selectedTextStyle,
+        required this.unSelectedTextStyle,
+        required this.borderColor
+      });
 
   @override
   Widget build(BuildContext context) {
@@ -22,14 +33,14 @@ class EventTabItem extends StatelessWidget {
       ),
       decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(46),
-          color: isSelected? Theme.of(context).focusColor : AppColors.transparentColor,
+          color: isSelected ? selectedBgColor : AppColors.transparentColor,
           border: Border.all(
-              color: Theme.of(context).focusColor,
+              color: borderColor,
               width: 2
           )
       ),
       child: Text(eventName,
-        style: isSelected ? Theme.of(context).textTheme.headlineMedium:AppStyles.medium16white,),
+        style: isSelected ? selectedTextStyle : unSelectedTextStyle,),
     );
   }
 }

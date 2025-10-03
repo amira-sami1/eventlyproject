@@ -4,24 +4,22 @@ import 'package:flutter/material.dart';
 
 class CustomElevatedButton extends StatelessWidget {
   final VoidCallback onPressed;
-  final String text;
+  final String? text;
   final Color? backgroundColor;
   final Color? borderColor;
   final TextStyle? textStyle;
   final bool hasIcon;
-  final Widget? iconName;
-  final MainAxisAlignment? mainAxisAlignment;
+  final Widget? childIconWidget;
 
   const CustomElevatedButton({
     super.key,
     required this.onPressed,
-    required this.text,
+    this.text,
     this.backgroundColor = AppColors.primaryLight,
     this.borderColor = AppColors.transparentColor,
     this.textStyle,
     this.hasIcon = false,
-    this.iconName,
-    this.mainAxisAlignment,
+    this.childIconWidget,
   });
 
   @override
@@ -40,15 +38,8 @@ class CustomElevatedButton extends StatelessWidget {
       ),
       onPressed: onPressed,
       child: hasIcon
-          ? Row(
-              mainAxisAlignment: mainAxisAlignment ?? MainAxisAlignment.start,
-              children: [
-                iconName ?? SizedBox(),
-                SizedBox(width: width * 0.02),
-                Text(text, style: textStyle ?? AppStyles.medium20white),
-              ],
-            )
-          : Text(text, style: textStyle ?? AppStyles.medium20white),
+          ? childIconWidget!
+          : Text(text ?? '', style: textStyle ?? AppStyles.medium20white),
     );
   }
 }

@@ -1,13 +1,24 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-class AppLanguageProvider extends ChangeNotifier{
+class AppLanguageProvider with ChangeNotifier {
   String appLanguage = 'en';
 
-  void changeLanguage(String newLanguage){
-    if(appLanguage == newLanguage){
-      return;
-    }
-    appLanguage = newLanguage;
+  AppLanguageProvider() {
+    loadLanguage();
+  }
+
+  void changeLanguage(String langCode) async {
+    appLanguage = langCode;
+    notifyListeners();
+
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.setString('language', langCode);
+  }
+
+  Future<void> loadLanguage() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    appLanguage = prefs.getString('language') ?? 'en';
     notifyListeners();
   }
 }

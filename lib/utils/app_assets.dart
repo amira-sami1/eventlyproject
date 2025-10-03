@@ -16,4 +16,13 @@ class AppAssets{
   static const String iconTheme = 'assets/images/icon_theme.png';
   static const String birthdayImage = 'assets/images/birthday.png';
   static const String logo = 'assets/images/Logo.png';
+  static const String birthdayImageEvent = 'assets/images/birthday_image.png';
+  static const String sportImage = 'assets/images/sport_image.png';
+  static const String workshopImage = 'assets/images/workshop_image.png';
+  static const String meetingImage = 'assets/images/meeting_image.png';
+  static const String holidayImage = 'assets/images/holiday_image.png';
+  static const String gamingImage = 'assets/images/gaming_image.png';
+  static const String exhibitionImage = 'assets/images/exhibition_image.png';
+  static const String eatingImage = 'assets/images/eating_image.png';
+  static const String bookClubImage = 'assets/images/bookclub_image.png';
 }

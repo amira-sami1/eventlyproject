@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../../../../../l10n/app_localizations.dart';
 import '../../../../../providers/app_language_provider.dart';
+import '../../../../../providers/app_theme_provider.dart';
 import '../../../../../utils/app_colors.dart';
 import '../../../../../utils/app_styles.dart';
 
@@ -60,7 +62,10 @@ class _LanguageBottomSheetState extends State<LanguageBottomSheet> {
   }
 
   Widget getUnSlectedItemWidget({required String language}){
+    var themeProvider = Provider.of<AppThemeProvider>(context, listen: false);
     return Text(language,
-      style: AppStyles.bold16black,);
+      style: themeProvider.isDarkMode()
+          ? AppStyles.bold16white
+          : AppStyles.bold16black,);
   }
 }

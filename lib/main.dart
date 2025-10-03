@@ -1,5 +1,8 @@
 import 'package:eventlyproject/auth/login/login_screen.dart';
 import 'package:eventlyproject/auth/register/register_screen.dart';
+import 'package:eventlyproject/ui/home/add_event/add_event.dart';
+import 'package:eventlyproject/ui/home/tabs/home/edit_event.dart';
+import 'package:eventlyproject/ui/home/tabs/home/event_details.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -12,7 +15,8 @@ import 'ui/home/home_screen.dart';
 import 'utils/app_routes.dart';
 import 'utils/app_theme.dart';
 
-void main(){
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
   runApp(MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (context) => AppLanguageProvider(),),
@@ -30,13 +34,16 @@ class MyApp extends StatelessWidget {
     var themeProvider = Provider.of<AppThemeProvider>(context);
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      initialRoute: AppRoutes.loginRouteName,
+      initialRoute: AppRoutes.welcomeRouteName,
       routes: {
         AppRoutes.welcomeRouteName : (context) => WelcomeScreen(),
         AppRoutes.introRouteName : (context) => IntroScreen(),
         AppRoutes.loginRouteName: (context) => LoginScreen(),
         AppRoutes.registerRouteName: (context) => RegisterScreen(),
         AppRoutes.homeRouteName : (context) => HomeScreen(),
+        AppRoutes.addEventRouteName: (context) => AddEvent(),
+        AppRoutes.eventDetailsRouteName: (context) => EventDetails(),
+        AppRoutes.editEventRouteName: (context) => EditEvent(),
       },
       locale: Locale(languageProvider.appLanguage),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
